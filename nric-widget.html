@@ -8,13 +8,13 @@
 <style>
   body { margin: 0; padding: 2px; font: 16px Arial, sans-serif; }
   .row { display: flex; align-items: center; gap: 10px; }
-  label { white-space: nowrap; color: #000; }
+  label { flex: 0 0 35%; color: #000; }
   .req { color: #c62828; }
-  input { box-sizing: border-box; flex: 1; min-width: 0; max-width: 300px; padding: 9px;
+  input { box-sizing: border-box; flex: 1; min-width: 0; padding: 9px;
           font: inherit; text-transform: uppercase; border: 1px solid #b8bdc9; border-radius: 4px; }
   input::placeholder { text-transform: none; }
   input[aria-invalid="true"] { border-color: #c62828; }
-  #msg { margin: 4px 0 0; font-size: 13px; color: #c62828; min-height: 16px; }
+  #msg { margin: 4px 0 0 calc(35% + 10px); font-size: 13px; color: #c62828; min-height: 16px; }
 </style>
 </head>
 <body>
