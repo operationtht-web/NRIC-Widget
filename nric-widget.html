@@ -8,7 +8,8 @@
 <style>
   body { margin: 0; padding: 2px; font: 16px Arial, sans-serif; }
   .row { display: flex; align-items: center; gap: 10px; }
-  label { white-space: nowrap; }
+  label { white-space: nowrap; color: #000; }
+  .req { color: #c62828; }
   input { box-sizing: border-box; flex: 1; min-width: 0; max-width: 300px; padding: 9px;
           font: inherit; text-transform: uppercase; border: 1px solid #b8bdc9; border-radius: 4px; }
   input::placeholder { text-transform: none; }
@@ -18,8 +19,8 @@
 </head>
 <body>
 <div class="row">
-<label for="nric">Full N.R.I.C.</label>
-<input id="nric" maxlength="9" autocomplete="off" spellcheck="false"
+<label for="nric">Full N.R.I.C. <span class="req" aria-hidden="true">*</span></label>
+<input id="nric" aria-required="true" maxlength="9" autocomplete="off" spellcheck="false"
        aria-describedby="msg" placeholder="e.g. S1234567D">
 </div>
 <p id="msg" role="alert"></p>
