@@ -9,6 +9,7 @@
   body { margin: 0; padding: 2px; font: 16px Arial, sans-serif; }
   input { box-sizing: border-box; width: 100%; max-width: 300px; padding: 9px;
           font: inherit; text-transform: uppercase; border: 1px solid #b8bdc9; border-radius: 4px; }
+  input::placeholder { text-transform: none; }
   input[aria-invalid="true"] { border-color: #c62828; }
   #msg { margin: 4px 0 0; font-size: 13px; color: #c62828; min-height: 16px; }
 </style>
@@ -40,12 +41,22 @@ const clean = () => input.value.trim().toUpperCase();
 
 function showState(force) {
   const v = clean();
-  const bad = (force || v.length === 9) && v !== '' && !isValidNric(v);
+  const short = v.length < 9;
+  const bad = v !== '' && (short ? force : !isValidNric(v));
   input.setAttribute('aria-invalid', bad);
-  msg.textContent = bad ? 'Check your NRIC/FIN. It is not valid.' : '';
+  msg.style.color = bad ? '#c62828' : '#555';
+  if (short) {
+    msg.textContent = v === '' ? ''
+      : (bad ? 'NRIC/FIN must be 9 characters. ' : '') + v.length + '/9 characters';
+  } else {
+    msg.textContent = bad ? 'Check your NRIC/FIN. It is not valid.' : '';
+  }
 }
 
 // Red box works even when the page is opened outside Jotform
+input.addEventListener('input', () => {
+  if (/\s/.test(input.value)) input.value = input.value.replace(/\s/g, '');
+});
 input.addEventListener('input', () => showState(false));
 input.addEventListener('blur', () => showState(true));
 
