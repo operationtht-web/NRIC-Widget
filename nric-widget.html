@@ -12,17 +12,24 @@
   .req { color: #c62828; }
   input { box-sizing: border-box; flex: 1; min-width: 0; padding: 9px;
           font: inherit; text-transform: uppercase; border: 1px solid #b8bdc9; border-radius: 4px; }
-  input::placeholder { text-transform: none; }
   input[aria-invalid="true"] { border-color: #c62828; }
   #msg { margin: 4px 0 0 calc(35% + 10px); font-size: 13px; color: #c62828; min-height: 16px; }
+  #hint { margin: 6px 0 0 calc(35% + 10px); font-size: 14px; color: #57647e; }
+  @media (max-width: 480px) {
+    .row { flex-direction: column; align-items: stretch; }
+    label { flex: none; }
+    input { flex: none; width: 100%; padding: 12px; }
+    #hint, #msg { margin-left: 0; }
+  }
 </style>
 </head>
 <body>
 <div class="row">
 <label for="nric">Full N.R.I.C. <span class="req" aria-hidden="true">*</span></label>
 <input id="nric" aria-required="true" maxlength="9" autocomplete="off" spellcheck="false"
-       aria-describedby="msg" placeholder="e.g. S1234567D">
+       aria-describedby="hint msg">
 </div>
+<p id="hint">E.g., S1234567D</p>
 <p id="msg" role="alert"></p>
 <script>
 function isValidNric(raw) {
@@ -68,6 +75,11 @@ input.addEventListener('blur', () => showState(true));
 
 JFCustomWidget.subscribe('ready', event => {
   input.value = event.value || '';
+  // Ask Jotform to fit the frame height to the layout
+  if (JFCustomWidget.requestFrameResize) {
+    const fit = () => JFCustomWidget.requestFrameResize({ height: document.body.offsetHeight + 8 });
+    new ResizeObserver(fit).observe(document.body);
+  }
   input.addEventListener('input', () => {
     JFCustomWidget.sendData({ value: isValidNric(clean()) ? clean() : '' });
   });
