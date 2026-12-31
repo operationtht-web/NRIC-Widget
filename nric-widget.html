@@ -7,7 +7,9 @@
 <script src="https://js.jotform.com/JotFormCustomWidget.min.js"></script>
 <style>
   body { margin: 0; padding: 2px; font: 16px Arial, sans-serif; }
-  input { box-sizing: border-box; width: 100%; max-width: 300px; padding: 9px;
+  .row { display: flex; align-items: center; gap: 10px; }
+  label { white-space: nowrap; }
+  input { box-sizing: border-box; flex: 1; min-width: 0; max-width: 300px; padding: 9px;
           font: inherit; text-transform: uppercase; border: 1px solid #b8bdc9; border-radius: 4px; }
   input::placeholder { text-transform: none; }
   input[aria-invalid="true"] { border-color: #c62828; }
@@ -15,8 +17,11 @@
 </style>
 </head>
 <body>
+<div class="row">
+<label for="nric">Full N.R.I.C.</label>
 <input id="nric" maxlength="9" autocomplete="off" spellcheck="false"
-       aria-label="NRIC or FIN" aria-describedby="msg" placeholder="e.g. S1234567D">
+       aria-describedby="msg" placeholder="e.g. S1234567D">
+</div>
 <p id="msg" role="alert"></p>
 <script>
 function isValidNric(raw) {
