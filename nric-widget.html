@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NRIC / FIN field</title>
+<script src="https://js.jotform.com/JotFormCustomWidget.min.js"></script>
+<style>
+  body { margin: 0; padding: 2px; font: 16px Arial, sans-serif; }
+  input { box-sizing: border-box; width: 100%; max-width: 300px; padding: 9px;
+          font: inherit; text-transform: uppercase; border: 1px solid #b8bdc9; border-radius: 4px; }
+  input[aria-invalid="true"] { border-color: #c62828; }
+  #msg { margin: 4px 0 0; font-size: 13px; color: #c62828; min-height: 16px; }
+</style>
+</head>
+<body>
+<input id="nric" maxlength="9" autocomplete="off" spellcheck="false"
+       aria-label="NRIC or FIN" aria-describedby="msg" placeholder="e.g. S1234567D">
+<p id="msg" role="alert"></p>
+<script>
+function isValidNric(raw) {
+  const v = raw.trim().toUpperCase();
+  if (!/^[STFGM]\d{7}[A-Z]$/.test(v)) return false;
+
+  const weights = [2, 7, 6, 5, 4, 3, 2];
+  let sum = weights.reduce((t, w, i) => t + w * Number(v[i + 1]), 0);
+  const prefix = v[0];
+  if (prefix === 'T' || prefix === 'G') sum += 4;
+  if (prefix === 'M') sum += 3;
+
+  const letters = 'ST'.includes(prefix) ? 'JZIHGFEDCBA'
+                : 'FG'.includes(prefix) ? 'XWUTRQPNMLK'
+                : 'XWUTRQPNJLK';            // M series
+  return v[8] === letters[sum % 11];
+}
+
+const input = document.getElementById('nric');
+const msg = document.getElementById('msg');
+const clean = () => input.value.trim().toUpperCase();
+
+function showState(force) {
+  const v = clean();
+  const bad = (force || v.length === 9) && v !== '' && !isValidNric(v);
+  input.setAttribute('aria-invalid', bad);
+  msg.textContent = bad ? 'Check your NRIC/FIN. It is not valid.' : '';
+}
+
+JFCustomWidget.subscribe('ready', event => {
+  input.value = event.value || '';
+  input.addEventListener('input', () => {
+    showState(false);
+    JFCustomWidget.sendData({ value: isValidNric(clean()) ? clean() : '' });
+  });
+  input.addEventListener('blur', () => showState(true));
+
+  JFCustomWidget.subscribe('submit', () => {
+    const ok = isValidNric(clean());
+    showState(true);
+    if (!ok && clean() === '') msg.textContent = 'Enter your NRIC/FIN.';
+    JFCustomWidget.sendSubmit({ valid: ok, value: ok ? clean() : '' });
+  });
+});
+</script>
+</body>
+</html>
