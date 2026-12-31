@@ -45,13 +45,15 @@ function showState(force) {
   msg.textContent = bad ? 'Check your NRIC/FIN. It is not valid.' : '';
 }
 
+// Red box works even when the page is opened outside Jotform
+input.addEventListener('input', () => showState(false));
+input.addEventListener('blur', () => showState(true));
+
 JFCustomWidget.subscribe('ready', event => {
   input.value = event.value || '';
   input.addEventListener('input', () => {
-    showState(false);
     JFCustomWidget.sendData({ value: isValidNric(clean()) ? clean() : '' });
   });
-  input.addEventListener('blur', () => showState(true));
 
   JFCustomWidget.subscribe('submit', () => {
     const ok = isValidNric(clean());
