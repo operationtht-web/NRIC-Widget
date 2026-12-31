@@ -75,6 +75,7 @@ input.addEventListener('blur', () => showState(true));
 
 JFCustomWidget.subscribe('ready', event => {
   input.value = event.value || '';
+  msg.textContent = 'Connected to Jotform (test message)';
   // Ask Jotform to fit the frame height to the layout
   if (JFCustomWidget.requestFrameResize) {
     const fit = () => JFCustomWidget.requestFrameResize({ height: document.body.offsetHeight + 8 });
